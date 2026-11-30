@@ -255,8 +255,12 @@ const [mainTag, ...otherTags] = tags;
 		}
 		.post-hero img {
 			display: block;
-			width: 100%;
+			width: auto;
+			max-width: 100%;
 			height: auto;
+			/* La portada entera cabe en la primera pantalla (cabecera ≈ 400px). */
+			max-height: max(280px, calc(100svh - 420px));
+			margin: 0 auto;
 			border-radius: 8px;
 		}
 
@@ -312,13 +316,13 @@ const [mainTag, ...otherTags] = tags;
 
 		@media (min-width: 576px) {
 			.post-header {
-				margin: 96px auto 56px;
+				margin: 40px auto 24px;
 			}
 			.post-header__meta {
 				font-size: 1rem;
 			}
 			.post-header__group {
-				padding: 48px 0;
+				padding: 24px 0 16px;
 			}
 			.post-hero {
 				margin-bottom: 64px;
