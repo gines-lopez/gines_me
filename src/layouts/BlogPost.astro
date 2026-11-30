@@ -1,9 +1,10 @@
 ---
 import { Image } from 'astro:assets';
+import authorPhoto from '../assets/gines-lopez-avatar.png';
 import type { CollectionEntry } from 'astro:content';
 import FormattedDate from '../components/FormattedDate.astro';
 import PostList from '../components/PostList.astro';
-import { SITE_TITLE } from '../consts';
+import { AUTHOR } from '../consts';
 import { slugifyTag } from '../lib/slug';
 import Layout from './Layout.astro';
 
@@ -31,7 +32,15 @@ const otherEditions = [nextPost, prevPost].filter(
 const [mainTag, ...otherTags] = tags;
 ---
 
-<Layout title={title} description={description} image={heroImage} article={article}>
+<Layout
+	title={title}
+	description={description}
+	image={heroImage}
+	article={article}
+	pubDate={pubDate}
+	updatedDate={updatedDate}
+	tags={tags}
+>
 	<main class="page-main">
 		<article class="post">
 			<header class="post-header">
@@ -50,10 +59,6 @@ const [mainTag, ...otherTags] = tags;
 					<h1 class="post-header__title">{title}</h1>
 					<p class="post-header__subtitle">{description}</p>
 				</div>
-				<p class="post-header__author">
-					<span class="post-header__avatar" aria-hidden="true">GL</span>
-					<a href="/sobre-mi/">{SITE_TITLE}</a>
-				</p>
 				{
 					updatedDate && (
 						<p class="post-header__updated">
@@ -92,6 +97,23 @@ const [mainTag, ...otherTags] = tags;
 					)
 				}
 			</div>
+
+			<footer class="author-box">
+				<Image
+					class="author-box__avatar"
+					src={authorPhoto}
+					alt="Ginés López"
+					width={96}
+					height={96}
+					loading="lazy"
+				/>
+				<div>
+					<p class="author-box__name">
+						Escrito por <a href="/sobre-mi/" rel="author">{AUTHOR.name}</a>
+					</p>
+					<p class="author-box__bio">{AUTHOR.bio}</p>
+				</div>
+			</footer>
 		</article>
 
 		{
@@ -146,8 +168,7 @@ const [mainTag, ...otherTags] = tags;
 			padding: 0 16px;
 			text-align: center;
 		}
-		.post-header__meta,
-		.post-header__author {
+		.post-header__meta {
 			display: flex;
 			align-items: center;
 			justify-content: center;
@@ -186,26 +207,37 @@ const [mainTag, ...otherTags] = tags;
 			color: var(--ink-muted);
 			text-wrap: balance;
 		}
-		.post-header__author a {
-			color: var(--ink);
-			text-decoration: none;
+		.author-box {
+			display: flex;
+			gap: 16px;
+			align-items: flex-start;
+			max-width: 672px;
+			margin: 0 auto 80px;
+			padding: 24px 16px 0;
+			border-top: 1px solid var(--rule);
+			font-family: var(--font-ui, var(--font-heading));
 		}
-		.post-header__author a:hover {
-			text-decoration: underline;
-		}
-		.post-header__avatar {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			width: 36px;
-			height: 36px;
-			margin-right: 12px;
+		.author-box__avatar {
+			flex: none;
+			width: 48px;
+			height: 48px;
 			border-radius: 50%;
-			background: var(--ink);
-			color: var(--bg);
-			font-size: 0.75rem;
-			font-weight: 800;
-			letter-spacing: 0.02em;
+			object-fit: cover;
+			object-position: center;
+			background: var(--rule);
+		}
+		.author-box__name,
+		.author-box__bio {
+			margin: 0;
+			font-size: 0.95rem;
+			line-height: 1.5;
+		}
+		.author-box__name a {
+			color: var(--ink);
+			font-weight: 600;
+		}
+		.author-box__bio {
+			color: var(--ink-muted);
 		}
 		.post-header__updated {
 			margin: 12px 0 0;
@@ -282,16 +314,11 @@ const [mainTag, ...otherTags] = tags;
 			.post-header {
 				margin: 96px auto 56px;
 			}
-			.post-header__meta,
-			.post-header__author {
+			.post-header__meta {
 				font-size: 1rem;
 			}
 			.post-header__group {
 				padding: 48px 0;
-			}
-			.post-header__avatar {
-				width: 40px;
-				height: 40px;
 			}
 			.post-hero {
 				margin-bottom: 64px;

@@ -12,3 +12,14 @@ export const PROJECTS = {
 	docentemente: 'https://docentemente.com',
 	codigofp: 'https://codigofp.com',
 } as const;
+
+export const AUTHOR = {
+	name: 'Ginés López',
+	url: 'https://gines.me/sobre-mi/',
+	bio: 'Profesor de FP en Informática y solopreneur educativo. Construyo CódigoFP y docentemente en solitario y lo cuento cada mes en El diario.',
+	sameAs: [
+		'https://www.linkedin.com/in/gineslopez/',
+		'https://www.instagram.com/docentegineslopez',
+		'https://github.com/gines-lopez',
+	],
+} as const;

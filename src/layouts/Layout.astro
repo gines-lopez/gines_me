@@ -13,6 +13,9 @@ interface Props {
 	article?: boolean;
 	footerVariant?: 'full' | 'simple';
 	noindex?: boolean;
+	pubDate?: Date;
+	updatedDate?: Date;
+	tags?: string[];
 }
 
 const {
@@ -22,6 +25,9 @@ const {
 	article = false,
 	footerVariant = 'simple',
 	noindex = false,
+	pubDate,
+	updatedDate,
+	tags,
 } = Astro.props;
 ---
 
@@ -29,7 +35,12 @@ const {
 <html lang="es">
 	<head>
 		<BaseHead />
-		<SEO title={title} description={description} image={image} article={article} />
+		<SEO title={title} description={description} image={image}
+			article={article}
+			pubDate={pubDate}
+			updatedDate={updatedDate}
+			tags={tags}
+		/>
 		<meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
 		<meta name="author" content="Ginés López" />
 		<meta property="og:locale" content="es_ES" />
